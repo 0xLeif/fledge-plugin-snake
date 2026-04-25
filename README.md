@@ -1,6 +1,6 @@
 # fledge-plugin-snake
 
-A fledge plugin
+Classic snake in your terminal — for when the build is taking a minute.
 
 A plugin for [fledge](https://github.com/CorvidLabs/fledge).
 
@@ -13,16 +13,16 @@ fledge plugins install 0xLeif/fledge-plugin-snake
 ## Usage
 
 ```bash
-fledge myplugin --help
+fledge snake
 ```
 
-## Development
+### Controls
 
-This is a language-agnostic plugin scaffold. To add language tooling:
+- Arrow keys or `WASD` to steer
+- `p` to pause
+- `q` or `Esc` to quit
 
-- **Rust:** `cargo init --bin`, then point `plugin.toml` at `target/release/fledge-myplugin`
-- **Bun:** `bun init`, then build to `dist/fledge-myplugin`
-- **Go:** `go mod init`, then build to `./fledge-myplugin`
+High score is saved at `$FLEDGE_PLUGIN_DIR/state.json` (or `~/.fledge/plugins/fledge-plugin-snake/` when run standalone).
 
 ## License
 
