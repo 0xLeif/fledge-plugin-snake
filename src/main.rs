@@ -188,10 +188,8 @@ fn run<W: Write>(stdout: &mut W, high_score: &mut u32) -> Result<u32> {
                     KeyCode::Esc | KeyCode::Char('q') | KeyCode::Char('Q') => {
                         return Ok(game.score);
                     }
-                    KeyCode::Char('p') | KeyCode::Char('P') => {
-                        if !game.dead {
-                            game.paused = !game.paused;
-                        }
+                    KeyCode::Char('p') | KeyCode::Char('P') if !game.dead => {
+                        game.paused = !game.paused;
                     }
                     KeyCode::Char('r') | KeyCode::Char('R') if game.dead => {
                         game = Game::new();
