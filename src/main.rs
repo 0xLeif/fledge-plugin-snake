@@ -134,10 +134,7 @@ impl Game {
 fn spawn_food(snake: &VecDeque<(u16, u16)>) -> (u16, u16) {
     let mut rng = rand::thread_rng();
     loop {
-        let candidate = (
-            rng.gen_range(0..BOARD_W),
-            rng.gen_range(0..BOARD_H),
-        );
+        let candidate = (rng.gen_range(0..BOARD_W), rng.gen_range(0..BOARD_H));
         if !snake.iter().any(|seg| *seg == candidate) {
             return candidate;
         }
@@ -178,8 +175,7 @@ fn run<W: Write>(stdout: &mut W, high_score: &mut u32) -> Result<u32> {
     loop {
         draw(stdout, &game, *high_score)?;
 
-        let timeout = Duration::from_millis(game.tick_ms)
-            .saturating_sub(last_tick.elapsed());
+        let timeout = Duration::from_millis(game.tick_ms).saturating_sub(last_tick.elapsed());
 
         if event::poll(timeout)? {
             if let Event::Key(KeyEvent {
@@ -192,10 +188,8 @@ fn run<W: Write>(stdout: &mut W, high_score: &mut u32) -> Result<u32> {
                     KeyCode::Esc | KeyCode::Char('q') | KeyCode::Char('Q') => {
                         return Ok(game.score);
                     }
-                    KeyCode::Char('p') | KeyCode::Char('P') => {
-                        if !game.dead {
-                            game.paused = !game.paused;
-                        }
+                    KeyCode::Char('p') | KeyCode::Char('P') if !game.dead => {
+                        game.paused = !game.paused;
                     }
                     KeyCode::Char('r') | KeyCode::Char('R') if game.dead => {
                         game = Game::new();
